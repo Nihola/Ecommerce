@@ -41,7 +41,7 @@ const Navbar = ({ location , getLocation, openDropdown, setOpenDropdown }) => {
             />
           </div>
           {openDropdown ? (
-            <div className="w-[250px] flex h-max shadow-2xl bg-white fixed top-16 left-60 border-2 p-5 border-gray-100 rounded-md">
+            <div className="w-[250px] flex h-max shadow-2xl bg-white fixed top-16 left-60 border-2 p-5 border-gray-100 rounded-md z-10">
               <h1 classname="">
                 {" "}
                 Change Location

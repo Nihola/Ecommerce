@@ -1,7 +1,17 @@
-*{
-  margin: 0;
-  padding: 0;
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 @import "tailwindcss";
+
+.arrows {
+  height: 40px;
+  width: 40px;
+  margin: 1px;
+}
