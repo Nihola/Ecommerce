@@ -12,24 +12,35 @@ const App = () => {
   const [location, setLocation] = React.useState(null);
   const [openDropdown, setOpenDropdown] = React.useState(false);
 
-  const getLocation = async ()=>{
-  navigator.geolocation.getCurrentPosition( async position=>{
-     const latitude = position.coords.latitude;
-  const longitude = position.coords.longitude;
-    console.log(position.coords.latitude, position.coords.longitude);
-    const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`;
-    try{
-      const location = await axios.get(url);
-      const exactLocation = location.data.address;
-      setOpenDropdown(false);
-      setLocation(exactLocation);
-      console.log(exactLocation);
+const getLocation = () => {
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+      try {
+        const { latitude, longitude } = position.coords;
 
-    }catch(error){
-      console.log(error);
+        const { data } = await axios.get(
+          `https://nominatim.openstreetmap.org/reverse`,
+          {
+            params: {
+              lat: latitude,
+              lon: longitude,
+              format: "json",
+            },
+          }
+        );
+
+        setLocation(data.address);
+        setOpenDropdown(false);
+        console.log(data.address);
+      } catch (err) {
+        console.log(err);
+      }
+    },
+    (err) => {
+      console.log(err.message);
     }
-  })
-}
+  );
+};
 
 useEffect(()=>{
   getLocation();
