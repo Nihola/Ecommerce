@@ -22,3 +22,4 @@ const fetchAllProducts = async () => {
     </DataContext.Provider>
   );
 };
+export const getData = () => useContext(DataContext);
